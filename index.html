@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Project Manager - Task 3</title>
+<style>
+body{font-family:Arial;background:#f0f2f5;padding:10px}
+.card{background:white;padding:12px;border-radius:10px;margin:10px 0}
+button{background:#6c5ce7;color:white;border:none;padding:8px 15px;border-radius:5px;margin:3px}
+input{padding:8px;width:90%;border-radius:5px;border:1px solid #ccc;margin:3px}
+.board{display:flex;gap:10px}
+.col{background:#dfe6e9;padding:10px;border-radius:10px;width:33%}
+.task{background:white;padding:8px;border-radius:8px;margin:5px 0}
+</style>
+</head>
+<body>
+<h2 style="text-align:center">📋 Project Manager - Task 3</h2>
+
+<div class="card">
+<h3>Create Group Project</h3>
+<input id="projectName" placeholder="Project cha nav - Ex: CodeAlpha Project">
+<button onclick="createProject()">Create Project</button>
+<p id="showProject"></p>
+</div>
+
+<div class="card">
+<h3>Add New Task</h3>
+<input id="taskName" placeholder="Task lih - Ex: Design karaycha">
+<input id="assignTo" placeholder="Konala dyaycha? - Ex: Sakshi">
+<button onclick="addTask()">Add Task</button>
+</div>
+
+<div class="board">
+<div class="col">
+<h3>To Do</h3>
+<div id="todo"></div>
+</div>
+<div class="col">
+<h3>Doing</h3>
+<div id="doing"></div>
+</div>
+<div class="col">
+<h3>Done ✅</h3>
+<div id="done"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>💬 Comment</h3>
+<input id="commentBox" placeholder="Comment lih...">
+<button onclick="addComment()">Comment Kar</button>
+<p id="showComment"></p>
+</div>
+
+<script>
+function createProject(){
+var p = document.getElementById('projectName').value;
+document.getElementById('showProject').innerText = "Project: " + p;
+alert("Project Tayyar! " + p);
+}
+function addTask(){
+var t = document.getElementById('taskName').value;
+var a = document.getElementById('assignTo').value;
+var div = document.createElement('div');
+div.className = "task";
+div.innerHTML = "<b>" + t + "</b><br>Assign: " + a + "<br><button onclick='moveTask(this)'>Next -></button>";
+document.getElementById('todo').appendChild(div);
+alert("Task Add Zala!");
+}
+function moveTask(btn){
+var task = btn.parentElement;
+var todo = document.getElementById('todo');
+var doing = document.getElementById('doing');
+var done = document.getElementById('done');
+if(task.parentElement.id == "todo"){
+doing.appendChild(task);
+}else if(task.parentElement.id == "doing"){
+done.appendChild(task);
+btn.innerText = "Zala!";
+}
+}
+function addComment(){
+var c = document.getElementById('commentBox').value;
+document.getElementById('showComment').innerText = "Comment: " + c;
+alert("Comment Zala!");
+}
+</script>
+</body>
+  </html>
